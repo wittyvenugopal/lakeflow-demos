@@ -6,7 +6,7 @@ resources:
 
   pipelines:
     cdc_sql_demo:
-      name: customer-cdc-sql
+      name: customer-cdc-sql-${var.developer}
       serverless: true
       continuous: false
       catalog: ${var.catalog}

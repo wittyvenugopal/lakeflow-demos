@@ -19,7 +19,7 @@ resources:
 
   pipelines:
     policy:
-      name: policy-streaming
+      name: policy-streaming-${var.developer}
       serverless: true
       continuous: false
       catalog: ${var.catalog}
@@ -35,7 +35,7 @@ resources:
 
   jobs:
     policy_demo:
-      name: policy-demo
+      name: policy-demo-${var.developer}
       max_concurrent_runs: 1
       performance_target: PERFORMANCE_OPTIMIZED
       parameters:
@@ -54,7 +54,7 @@ resources:
           pipeline_task:
             pipeline_id: ${resources.pipelines.policy.id}
     dbt_policy_demo:
-      name: dbt-policy-demo
+      name: dbt-policy-demo-${var.developer}
       max_concurrent_runs: 1
       environments:
         - environment_key: dbt
