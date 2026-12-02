@@ -1,0 +1,18 @@
+bundle:
+  name: lakeflow-demos
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    default: dbw_swift_bricks_sbx
+  developer:
+    description: Unique lowercase schema prefix assigned to the deploying developer
+  warehouse_id:
+    description: ID of the SQL warehouse for the native dbt task
+
+targets:
+  dev:
+    default: true
+    mode: development
